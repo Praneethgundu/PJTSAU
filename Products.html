@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop — PJTSAU</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+  <img src="asssets/pjtsau-logo.png" class="logo-img" alt="PJTSAU Logo">
+  <div class="logo-text">
+    <span class="brand">PJTSAU ELP</span>
+    <span class="sub">Production & Sales</span>
+  </div>
+</div>
+
+
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Shop</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="cart.html" class="btn-cart">Cart (<span id="cartCount2">0</span>)</a>
+      </nav>
+
+      <button class="menu-icon" id="menuToggle2">☰</button>
+    </div>
+  </header>
+
+  <main class="container" style="padding:36px 0;">
+    <div class="products-top">
+      <h1>Shop — Products</h1>
+      <div class="products-controls">
+        <input id="searchInput" placeholder="Search products..." />
+        <select id="categoryFilter">
+          <option value="">All Units</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- JS renders products here -->
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-title">PJTSAU ELP</h3>
+      </div>
+      <div>
+        <h3 class="footer-title">Quick Links</h3>
+      </div>
+      <div>
+        <h3 class="footer-title">Contact</h3>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year2"></span> PJTSAU — Hyderabad.</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
