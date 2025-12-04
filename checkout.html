@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Checkout — PJTSAU</title>
+  <title>Checkout — Professor Jayashankar Telangana Agricultural University</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* small local tweaks for checkout form */
@@ -24,9 +24,9 @@
   <header class="header">
     <div class="container header-content">
      <div class="logo">
-  <img src="assaets/pjtsau-logo.png" class="logo-img" alt="PJTSAU Logo">
+  <img src="asssets\pjtsau-logo.png" class="logo-img" alt="Professor Jayashankar Telangana Agricultural University Logo">
   <div class="logo-text">
-    <span class="brand">PJTSAU ELP</span>
+    <span class="brand">Professor Jayashankar Telangana Agricultural University ELP</span>
     <span class="sub">Production & Sales</span>
   </div>
 </div>
@@ -58,7 +58,7 @@
     <div id="checkoutAlert" style="display:none;margin-bottom:12px;padding:10px;border-radius:6px;background:#fdecea;color:#7a1a1a"></div>
 
     <form id="checkoutForm">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-grid two-col">
         <label>
           Full name
           <input id="custName" name="name" type="text" placeholder="John Doe" required />
@@ -85,7 +85,7 @@
         <textarea id="custAddress" name="address" rows="4" placeholder="Flat / House / Street, Landmark" required></textarea>
       </label>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
+      <div class="form-grid two-col" style="margin-top:10px">
         <label>
           Pincode
           <input id="custPincode" name="pincode" type="text" placeholder="500001" required />
@@ -112,7 +112,7 @@
   <footer class="footer" id="contact">
     <div class="container footer-grid">
       <div>
-        <h3 class="footer-title">PJTSAU ELP</h3>
+        <h3 class="footer-title">Professor Jayashankar Telangana Agricultural University ELP</h3>
       </div>
       <div>
         <h3 class="footer-title">Quick Links</h3>
@@ -121,7 +121,7 @@
         <h3 class="footer-title">Contact</h3>
       </div>
     </div>
-    <div class="footer-bottom">© <span id="year-checkout"></span> PJTSAU — Hyderabad.</div>
+    <div class="footer-bottom">© <span id="year-checkout"></span> Professor Jayashankar Telangana Agricultural University — Hyderabad.</div>
   </footer>
 
   <!-- optional EmailJS lib (only if you plan to use EmailJS) -->
@@ -129,93 +129,5 @@
 
   <script src="data.js"></script>
   <script src="script.js"></script>
-  <script>
-(function(){
-  // update cart count if function available
-  try { if(typeof updateCartCount === 'function') updateCartCount(); } catch(e){}
-
-  const form = document.getElementById('checkoutForm');
-  const successEl = document.getElementById('checkoutSuccess');
-  const errorEl = document.getElementById('checkoutError');
-
-  function getCartItemsDetails(){
-    try {
-      const raw = localStorage.getItem('pjt_cart') || '[]';
-      const cart = JSON.parse(raw);
-      return cart.map(ci => {
-        const p = (typeof PRODUCTS !== 'undefined') ? PRODUCTS.find(x=>x.id === ci.id) || {} : {};
-        return { id: ci.id, qty: ci.qty, name: p.name || 'Unknown', price: p.price || 0 };
-      });
-    } catch(e){ return []; }
-  }
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    successEl.style.display = 'none';
-    errorEl.style.display = 'none';
-
-    const values = {
-      name: document.getElementById('name').value.trim(),
-      email: document.getElementById('email').value.trim(),
-      address: document.getElementById('address').value.trim(),
-      pincode: document.getElementById('pincode').value.trim(),
-      country: document.getElementById('country').value
-    };
-
-    // Basic validation
-    if(!values.name || !values.email || !values.address || !values.pincode || !values.country) {
-      errorEl.textContent = 'Please fill all fields.';
-      errorEl.style.display = 'block';
-      return;
-    }
-    if(!/^\S+@\S+\.\S+$/.test(values.email)){
-      errorEl.textContent = 'Enter a valid email.';
-      errorEl.style.display = 'block';
-      return;
-    }
-
-    const cartItems = getCartItemsDetails();
-    if(!cartItems.length){
-      errorEl.textContent = 'Your cart is empty. Add items before placing an order.';
-      errorEl.style.display = 'block';
-      return;
-    }
-
-    // POST to server
-    try {
-      // change URL if your server runs on different host/port
-      const res = await fetch('http://localhost:4000/api/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, cart: cartItems })
-      });
-      const json = await res.json();
-
-      if(res.ok && json.ok){
-        // success
-        successEl.textContent = 'Order received — you will get an email confirmation shortly.';
-        successEl.style.display = 'block';
-
-        // clear client cart
-        localStorage.removeItem('pjt_cart');
-        try { if(typeof updateCartCount === 'function') updateCartCount(); } catch(e){}
-
-        // after 2.5s, redirect to thank you page (create next)
-        setTimeout(()=> {
-          window.location.href = 'thankyou.html';
-        }, 2500);
-
-      } else {
-        errorEl.textContent = json.error || 'Server error sending order';
-        errorEl.style.display = 'block';
-      }
-    } catch(err) {
-      console.error(err);
-      errorEl.textContent = 'Network error — could not send order. Try again later or use the fallback email.';
-      errorEl.style.display = 'block';
-    }
-  });
-})();
-</script>
 </body>
 </html>

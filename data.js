@@ -1,14 +1,13 @@
 // data.js — single source of truth for units & products
 const UNITS = [
-  { id: 'hort', title: 'Horticulture Unit' ,email:'majjiharika98@gmail.com', phone:'8639494518' },
-  {id:'mush',title:'Mushroom Unit', email:'avinashgoud565@gmail.com', phone:'9492390433' },
-  { id: 'vermi', title: 'Vermi Compost Unit', email:'', phone:'' },
-  { id: 'bio', title: 'Bio Fertilizers Unit', email:'kumarjarupati@gmail.com', phone:'9182949194' },
-  { id: 'corn', title: 'Sweet Corn Unit' },
-  { id: 'med', title: 'Medicinal & Aroma Plants' },
-  { id: 'soil', title: 'Soil Health Management', email:'yeshwanth3851@gmail.com', phone:'+918341024507' },
+  { id: 'hort', title: 'Horticulture Unit', email: 'majjiharika98@gmail.com', phone: '8639494518' },
+  { id: 'mush', title: 'Mushroom Unit', email: 'avinashgoud565@gmail.com', phone: '9492390433' },
+  { id: 'vermi', title: 'Vermi Compost Unit', email: 'gbhrasagna@gmail.com', phone: ' 94913 71218' },
+  { id: 'bio', title: 'Bio Fertilizers Unit', email: 'kumarjarupati@gmail.com', phone: '9182949194' },
+  { id: 'corn', title: 'Sweet Corn Unit', email: '-ammupranitha40@gmail.com', phone: '63045 48167' },
+  { id: 'med', title: 'Medicinal & Aroma Plants', email: 'akashsahaemailid@gmail.com' , phone: '98498 57995'},
+  { id: 'soil', title: 'Soil Health Management', email: 'yeshwanth3851@gmail.com', phone: '+918341024507' },
 ];
-
 const PRODUCTS = [
   { id: 1, unit: 'hort', name: 'Fresh Tomatoes', price: 40, unitLabel: 'kg' , image: 'https://picsum.photos/seed/tomato/600/400', short: 'Bright vine tomatoes' },
   { id: 9, unit: 'mush', name: 'Milky Mushroom', price: 400, unitLabel: 'kg', image: './asssets/Milky Mushroom.jpg', short: 'Mushrooms' },

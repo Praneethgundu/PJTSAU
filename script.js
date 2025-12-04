@@ -18,6 +18,7 @@ function escapeHtml(s){
 /* ----------------- cart (localStorage) ----------------- */
 function getCart(){ try { return JSON.parse(localStorage.getItem('pjt_cart') || '[]'); } catch(e){ return []; } }
 function saveCart(c){ localStorage.setItem('pjt_cart', JSON.stringify(c)); }
+function clearCart(){ saveCart([]); updateCartCount(); }
 function updateCartCount(){
   const cnt = getCart().reduce((s,it)=>s + (it.qty||0), 0);
   $$('#cartCount, #cartCount2, #cartCount3, #cartCount4, #cartCount-checkout').forEach(el => { if(el) el.textContent = cnt; });
@@ -344,7 +345,7 @@ function renderCartPage(){
     const id = Number(b.dataset.id); const c = getCart().filter(x=>x.id!==id); refreshAndSave(c);
   });
 
-  const clearBtn = $('#clearCartBtn'); if(clearBtn) clearBtn.onclick = ()=> { if(confirm('Clear cart?')){ saveCart([]); updateCartCount(); renderCartPage(); } };
+  const clearBtn = $('#clearCartBtn'); if(clearBtn) clearBtn.onclick = ()=> { if(confirm('Clear cart?')){ clearCart(); renderCartPage(); } };
   const checkoutBtn = $('#checkoutBtn'); if(checkoutBtn) {
     // redirect to checkout page where form exists
   };
@@ -403,7 +404,20 @@ function initCheckoutHandler(){
     }
 
     // payload to backend
-    const payload = { name, email, phone, district, address, pincode, country, cart };
+    const unitsInOrder = getUnitsFromCart(cart);
+
+const payload = { 
+  name, 
+  email, 
+  phone, 
+  district, 
+  address, 
+  pincode, 
+  country, 
+  cart,
+  unitsInOrder   // ✅ THIS IS THE KEY FIX
+};
+
 
     try {
       const resp = await fetch('http://localhost:4000/api/checkout', {
@@ -427,8 +441,12 @@ function initCheckoutHandler(){
       // backend returns details about adminMail and customerMail results
       if(data && data.ok) {
         showAlert('Order placed — confirmation sent. Thank you!');
-        saveCart([]); // clear cart
-        updateCartCount();
+        // clear cart via helper
+        clearCart();
+        // attempt to open user's mail client addressed to the unit emails with full order details
+        try {
+          sendOrderToUnits(cart, { name, email, phone, district, address, pincode, country });
+        } catch(e) { /* ignore if mail client step fails */ }
         // optional: redirect to thankyou page
         setTimeout(()=> { window.location.href = 'thankyou.html'; }, 1200);
       } else {
@@ -437,16 +455,10 @@ function initCheckoutHandler(){
 
     } catch (err) {
       console.error('Checkout network error:', err);
-      showAlert('Network error — could not send order. Use fallback email if needed (opens mail client).', true);
-
-      // open mailto fallback so user can manually email order
-      const subject = encodeURIComponent(`COD order from ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nDistrict: ${district}\nPincode: ${pincode}\nCountry: ${country}\nAddress: ${address}\n\nOrder Items:\n` +
-        cart.map(it => `- ${it.name} x ${it.qty} @ ₹${it.price}`).join('\n')
-      );
-      // open default mail client - user must press send
-      window.location.href = `mailto:${encodeURIComponent('avinashgoud565@gmail.com')}?subject=${subject}&body=${body}`;
+      showAlert('Network error — could not send order. Opening email fallback...', true);
+      try {
+        sendOrderToUnits(cart, { name, email, phone, district, address, pincode, country });
+      } catch(e){ console.error('Fallback email failed', e); }
     }
   });
 }
@@ -468,3 +480,57 @@ function bootstrap(){
 }
 
 document.addEventListener('DOMContentLoaded', bootstrap);
+
+function getUnitsFromCart(cart) {
+  const units = new Set();
+
+  cart.forEach(item => {
+    const product = PRODUCTS.find(p => p.id === item.id);
+    if (product && product.unit) {
+      units.add(product.unit);
+    }
+  });
+
+  return Array.from(units); // example: ['hort', 'bio']
+}
+
+/**
+ * Open user's mail client with prefilled email addressed to units involved in the cart.
+ * @param {Array} cart - array of {id, qty}
+ * @param {Object} customer - {name,email,phone,district,address,pincode,country}
+ */
+function sendOrderToUnits(cart, customer){
+  if(!Array.isArray(cart)) return false;
+  if(typeof PRODUCTS === 'undefined' || typeof UNITS === 'undefined') return false;
+
+  const items = cart.map(it => {
+    const p = PRODUCTS.find(x=>x.id === it.id) || {};
+    return { id: it.id, qty: it.qty, name: p.name || 'Unknown', price: p.price || 0, unit: p.unit || '' };
+  });
+
+  const units = getUnitsFromCart(cart);
+  let emails = units
+    .map(uid => (UNITS.find(u=>u.id===uid) || {}).email)
+    .filter(Boolean);
+
+  if(!emails.length) emails = ['admin@yourdomain.com'];
+
+  const subject = encodeURIComponent(`COD order from ${customer.name || 'Customer'}`);
+
+  const lines = [];
+  lines.push(`Name: ${customer.name || ''}`);
+  lines.push(`Email: ${customer.email || ''}`);
+  lines.push(`Phone: ${customer.phone || ''}`);
+  lines.push(`District: ${customer.district || ''}`);
+  lines.push(`Pincode: ${customer.pincode || ''}`);
+  lines.push(`Country: ${customer.country || ''}`);
+  lines.push(`Address: ${customer.address || ''}`);
+  lines.push('');
+  lines.push('Order Items:');
+  items.forEach(it => lines.push(`- ${it.name} x ${it.qty} @ ₹${it.price} (${it.unit})`));
+
+  const body = encodeURIComponent(lines.join('\n'));
+  // open default mail client
+  window.location.href = `mailto:${encodeURIComponent(emails.join(','))}?subject=${subject}&body=${body}`;
+  return true;
+}
