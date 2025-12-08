@@ -10,15 +10,15 @@ const UNITS = [
 ];
 const PRODUCTS = [
   { id: 1, unit: 'hort', name: 'Fresh Tomatoes', price: 40, unitLabel: 'kg' , image: './asssets/Tomato.jpeg', short: 'Bright vine tomatoes' },
-  { id: 2, unit: 'hort', name: 'Green Chillies', price: 40, unitLabel: 'kg', image: 'asssets/Green chilli.jpeg', short: 'Spicy and fresh' },
+  { id: 2, unit: 'hort', name: 'Green Chillies', price: 80, unitLabel: 'kg', image: 'asssets/Green chilli.jpeg', short: 'Spicy and fresh' },
   { id: 3, unit: 'hort', name: 'Seasonal Flowers', price: 60, unitLabel: 'kg', image: 'asssets/Local orange marigold.jpeg', short: 'Decorative seasonal blooms' },
   { id: 4, unit: 'corn', name: 'Sweet Corn (Bunch)', price: 60, unitLabel: 'pc', image: 'asssets/Sweetcorn Desi.jpeg', short: 'Sweet & juicy' },
-  { id: 5, unit: 'bio', name: 'Azospirillum biofertilize Pack', price: 250, unitLabel: 'pack', image: 'asssets/Azospirillum biofertilize.jpeg', short: 'Soil enriching' },
-  { id: 6, unit: 'bio', name: 'Azotobacter biofertilizer Pack', price: 250, unitLabel: 'pack', image: 'asssets/Azotobacter biofertilizers.jpeg', short: 'Soil enriching' },
-  { id: 7, unit: 'bio', name: 'Phosphorus solubilizing biofertilizer Pack', price: 250, unitLabel: 'pack', image: 'asssets/Phosphorus solubilizing biofertilizers.jpeg', short: 'Soil enriching' },
-  { id: 8, unit: 'bio', name: 'Potassium releasing biofertilizere Pack', price: 250, unitLabel: 'pack', image: 'asssets/Potassium releasing biofertilizeres.jpeg', short: 'Soil enriching' },
-  { id: 9, unit: 'bio', name: 'Rhizobium biofertilizer Pack', price: 250, unitLabel: 'pack', image: 'asssets/Rhizobium biofertilizers.jpeg', short: 'Soil enriching' },
-  { id: 10, unit: 'bio', name: 'Zinc solubilizing biofertilizer Pack', price: 250, unitLabel: 'pack', image: 'asssets/Zinc solubilizing biofertilizers.jpeg', short: 'Soil enriching' },
+  { id: 5, unit: 'bio', name: 'Azospirillum biofertilize Pack', price: 50, unitLabel: 'pack', image: 'asssets/Azospirillum biofertilize.jpeg', short: 'Soil enriching' },
+  { id: 6, unit: 'bio', name: 'Azotobacter biofertilizer Pack', price: 50, unitLabel: 'pack', image: 'asssets/Azotobacter biofertilizers.jpeg', short: 'Soil enriching' },
+  { id: 7, unit: 'bio', name: 'Phosphorus solubilizing biofertilizer Pack', price: 50, unitLabel: 'pack', image: 'asssets/Phosphorus solubilizing biofertilizers.jpeg', short: 'Soil enriching' },
+  { id: 8, unit: 'bio', name: 'Potassium releasing biofertilizere Pack', price: 50, unitLabel: 'pack', image: 'asssets/Potassium releasing biofertilizeres.jpeg', short: 'Soil enriching' },
+  { id: 9, unit: 'bio', name: 'Rhizobium biofertilizer Pack', price: 50, unitLabel: 'pack', image: 'asssets/Rhizobium biofertilizers.jpeg', short: 'Soil enriching' },
+  { id: 10, unit: 'bio', name: 'Zinc solubilizing biofertilizer Pack', price: 50, unitLabel: 'pack', image: 'asssets/Zinc solubilizing biofertilizers.jpeg', short: 'Soil enriching' },
   { id: 11, unit: 'vermi', name: 'Vermi Compost (10kg)', price: 350, unitLabel: 'bag', image: 'asssets/Vermi compost.jpeg', short: 'Organic compost' },
   { id: 12, unit: 'mush', name: 'Milky Mushroom', price: 400, unitLabel: 'kg', image: './asssets/Milky Mushroom.jpg', short: 'Mushrooms' },
   { id: 13, unit: 'mush', name: 'Oyster Mushroom', price: 400, unitLabel: 'kg', image: './asssets/oyster-mushroom.jpg', short: 'Mushrooms' },
@@ -90,7 +90,8 @@ const PRODUCTS = [
     unitLabel: 'plant', 
     image: 'asssets/Brahmi (Saraswathi Plant).jpg', 
     short: 'Enhances brain function and reduces anxiety.' 
-  },{ 
+  },
+  { 
     id: 21, 
     unit: 'med', 
     name: 'Tulsi (Holy Basil)', 
@@ -99,7 +100,6 @@ const PRODUCTS = [
     image: 'asssets/Tulsi (Holy Basil).jpg', 
     short: 'Strengthens respiratory health and boosts immunity.' 
   },
-
   { 
     id: 22, 
     unit: 'med', 
@@ -118,5 +118,5 @@ const PRODUCTS = [
     image: 'asssets/Curry Leaf Plant (Multivitamin Plant).jpg', 
     short: 'Boosts immunity and improves digestion.' 
   },
-  { id: 24, unit: 'soil', name: 'Soil Testing Service', price: 400, unitLabel: 'service', image: 'https://picsum.photos/seed/soil/600/400', short: 'Complete soil analysis' },
+  { id: 24, unit: 'soil', name: 'Soil Testing Service', price: 400, unitLabel: 'service', image: 'asssets/Soil Health Management.jpeg', short: 'Complete soil analysis' },
 ];

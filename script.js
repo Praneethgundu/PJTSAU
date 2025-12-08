@@ -42,9 +42,17 @@ function initMenuToggle(){
     btn.addEventListener('click', () => {
       const nav = document.getElementById('mainNav') || document.querySelector('.nav');
       if(!nav) return;
-      const shown = window.getComputedStyle(nav).display === 'flex';
-      nav.style.display = shown ? 'none' : 'flex';
+      nav.classList.toggle('open');
     });
+  });
+  
+  // Close menu when clicking on a nav link
+  document.addEventListener('click', (e) => {
+    const nav = document.querySelector('.nav');
+    const menuBtn = document.querySelector('.menu-icon');
+    if(nav && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+      nav.classList.remove('open');
+    }
   });
 }
 
@@ -224,30 +232,30 @@ function renderProductDetail(){
     return;
   }
 
-  // render fully
+  // render fully (use CSS classes for responsive layout; avoid inline grid sizing)
   container.innerHTML = `
-    <div class="product-detail" style="display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start">
+    <div class="product-detail">
       <div class="detail-img">
-        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" style="width:100%;border-radius:8px;object-fit:cover;max-height:520px" />
+        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" />
       </div>
       <div class="detail-info">
-        <a href="products.html" style="text-decoration:none;color:var(--green);display:inline-block;margin-bottom:8px">&larr; Back to Products</a>
+        <a href="products.html" class="back-link">&larr; Back to Products</a>
         <h2>${escapeHtml(p.name)}</h2>
-        <p style="color:#666;margin-top:8px">${escapeHtml(p.short||'')}</p>
-        <p style="font-size:22px;font-weight:700;margin-top:16px">₹${p.price} <span style="font-weight:400;color:#666">/ ${escapeHtml(p.unitLabel)}</span></p>
+        <p class="short-desc">${escapeHtml(p.short||'')}</p>
+        <p class="price">₹${p.price} <span class="unit-label">/ ${escapeHtml(p.unitLabel)}</span></p>
 
-        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
-          <div style="display:flex;align-items:center;gap:8px">
-            <button id="qtyDec">−</button>
-            <div id="qtyVal" style="min-width:28px;text-align:center">1</div>
-            <button id="qtyInc">+</button>
+        <div class="detail-actions">
+          <div class="qty-wrap">
+            <button id="qtyDec" class="btn-qty" aria-label="Decrease quantity">−</button>
+            <div id="qtyVal" class="qty-val" aria-live="polite">1</div>
+            <button id="qtyInc" class="btn-qty" aria-label="Increase quantity">+</button>
           </div>
 
-          <button id="addDetailBtn" class="btn-primary">Add to Cart</button>
-          <a href="cart.html" class="btn-outline-white" style="align-self:center">View Cart</a>
+          <button id="addDetailBtn" class="btn-primary" aria-label="Add to cart">Add to Cart</button>
+          <a href="cart.html" class="btn-outline-white view-cart-link">View Cart</a>
         </div>
 
-        <div style="margin-top:22px;color:#444">
+        <div class="product-info">
           <h4>Product Info</h4>
           <p>Unit: ${escapeHtml(((typeof UNITS!=='undefined') ? (UNITS.find(u=>u.id===p.unit)?.title) : '') || p.unit)}</p>
           <p>Contact: ${(typeof UNITS!=='undefined' && UNITS.find(u=>u.id===p.unit)) ? escapeHtml(UNITS.find(u=>u.id===p.unit).phone || '') : ''} ${(typeof UNITS!=='undefined' && UNITS.find(u=>u.id===p.unit)) ? ' • ' + escapeHtml(UNITS.find(u=>u.id===p.unit).email || '') : ''}</p>
