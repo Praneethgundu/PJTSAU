@@ -20,8 +20,8 @@ const PRODUCTS = [
   { id: 9, unit: 'bio', name: 'Rhizobium biofertilizer Pack', price: 50, unitLabel: 'pack', image: 'asssets/Rhizobium biofertilizers.jpeg', short: 'Soil enriching' },
   { id: 10, unit: 'bio', name: 'Zinc solubilizing biofertilizer Pack', price: 50, unitLabel: 'pack', image: 'asssets/Zinc solubilizing biofertilizers.jpeg', short: 'Soil enriching' },
   { id: 11, unit: 'vermi', name: 'Vermi Compost (10kg)', price: 350, unitLabel: 'bag', image: 'asssets/Vermi compost.jpeg', short: 'Organic compost' },
-  { id: 12, unit: 'mush', name: 'Milky Mushroom', price: 400, unitLabel: 'kg', image: './asssets/Milky Mushroom.jpg', short: 'Mushrooms' },
-  { id: 13, unit: 'mush', name: 'Oyster Mushroom', price: 400, unitLabel: 'kg', image: './asssets/oyster-mushroom.jpg', short: 'Mushrooms' },
+  //{ id: 12, unit: 'mush', name: 'Milky Mushroom', price: 400, unitLabel: 'kg', image: './asssets/Milky Mushroom.jpg', short: 'Mushrooms' },
+  { id: 13, unit: 'mush', name: 'Button Mushroom', price: 400, unitLabel: 'kg', image: 'asssets/Button Mushroom.jpeg', short: 'Mushrooms' },
   { 
     id: 14, 
     unit: 'med', 
@@ -119,4 +119,9 @@ const PRODUCTS = [
     short: 'Boosts immunity and improves digestion.' 
   },
   { id: 24, unit: 'soil', name: 'Soil Testing Service', price: 400, unitLabel: 'service', image: 'asssets/Soil Health Management.jpeg', short: 'Complete soil analysis' },
+  { id: 5, unit: 'bio', name: 'Phosphate Solubilizing Fungi (TRICHODERMA)', price: 150, unitLabel: '500ml', image: 'asssets/Phosphate Solubilizing Fungi (TRICHODERMA).jpeg', short: 'Soil enriching' },
+  { id: 5, unit: 'bio', name: 'RHIZOBIUM', price: 150, unitLabel: '500ml', image: 'asssets/RHIZOBIUM.jpeg', short: 'Soil enriching' },
+  { id: 5, unit: 'bio', name: 'AZOSPIRILLUM', price: 150, unitLabel: '500ml', image: 'asssets/AZOSPIRILLUM.jpeg', short: 'Soil enriching' },
+  { id: 5, unit: 'bio', name: 'Azotobacter', price: 150, unitLabel: '500ml', image: 'asssets/Azotobacter.jpeg', short: 'Soil enriching' },
+  { id: 5, unit: 'bio', name: 'PHOSPHATE SOLUBILIZING BACTERIA (PSB)', price: 150, unitLabel: '500ml', image: 'asssets/PHOSPHATE SOLUBILIZING BACTERIA (PSB).jpeg', short: 'Soil enriching' },
 ];
